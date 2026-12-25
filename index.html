@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANDU-PADI | Platform Pemantauan Stok, Simulasi Parametrik &amp; Kompetensi Mutu Beras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- STICKY COMMERCIAL NAVBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#beranda" class="brand" data-view-link="landing">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" opacity="0.12"/>
+            <path d="M12 4.5C9.5 7 8 10 8 13.5C8 16.5 9.8 18.8 12 19.5C14.2 18.8 16 16.5 16 13.5C16 10 14.5 7 12 4.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 7V19.5M8.8 11.5L12 13.5L15.2 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>PANDU-PADI</strong>
+          <small>Intelijen Pangan &amp; Mutu RMU</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-view="landing">Beranda</button>
+        <button type="button" class="nav-btn" data-view="ledger">Live Stock</button>
+        <button type="button" class="nav-btn" data-view="parametric">Simulasi Parametrik</button>
+        <button type="button" class="nav-btn" data-view="bilateral">Bilateral &amp; Bisnis</button>
+        <button type="button" class="nav-btn" data-view="tutor">Tutor AI RMU</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="btn-theme" class="icon-btn" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema Terang atau Gelap">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" id="btn-open-entry" class="btn btn-primary btn-sm">+ Catat / Upload</button>
+        <button type="button" id="btn-open-persona" class="btn btn-outline btn-sm"><span id="persona-label">Mode: RMU</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================== -->
+    <!-- VIEW 1: CLEAN LANDING PAGE                                             -->
+    <!-- ====================================================================== -->
+    <section id="view-landing" class="view active">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Ketahanan Pangan Nasional &amp; Ekspor Beras Bernilai Tambah</span>
+            <h1>Kelola Stok, Simulasikan Krisis Pupuk-Iklim, dan Tingkatkan Mutu Beras dari Hulu ke Hilir.</h1>
+            <p class="hero-lead">
+              PANDU-PADI menyatukan pemantauan stok langsung (<em>live stock</em>), simulasi parametrik saling mengunci
+              (air, pupuk bilateral, ruang <em>vertical</em>/<em>portable</em>, dan iklim) berskala per manusia, serta
+              asisten AI tertambat 18 regulasi ekspor bagi pengelola penggilingan padi (RMU) dan koperasi tani Indonesia.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-jump="ledger">Buka Live Stock Ledger</button>
+              <button type="button" class="btn btn-outline" data-jump="parametric">Uji Simulasi Parametrik</button>
+              <button type="button" class="btn btn-ghost" data-jump="tutor">Coba Tutor AI RMU</button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span>Ringkasan Langsung Ekosistem</span>
+              <span class="status-pill ok" id="hero-sync-pill">Sinkron Aktif</span>
+            </div>
+            <div class="live-metrics-grid">
+              <div class="metric-tile">
+                <span class="m-label">Total Stok Terpantau</span>
+                <strong class="m-val mono" id="hero-stock-tons">0 ton</strong>
+                <span class="m-sub" id="hero-lot-count">0 lot terverifikasi</span>
+              </div>
+              <div class="metric-tile">
+                <span class="m-label">Skala Per Manusia</span>
+                <strong class="m-val mono" id="hero-per-human">126,5 kg</strong>
+                <span class="m-sub">Target &ge; 110,4 kg/jiwa/thn</span>
+              </div>
+              <div class="metric-tile">
+                <span class="m-label">Indeks Ketahanan (IKKP)</span>
+                <strong class="m-val mono" id="hero-ikkp">87,5 / 100</strong>
+                <span class="m-sub">Lolos 3 skema bobot (&ge; 80)</span>
+              </div>
+              <div class="metric-tile">
+                <span class="m-label">Proyeksi Upah Operator</span>
+                <strong class="m-val mono" id="hero-wage">+28,5%</strong>
+                <span class="m-sub">Melalui mutu &amp; flywheel</span>
+              </div>
+            </div>
+            <div class="hero-card-foot">
+              <span class="mono">Checksum Integritas: <strong id="hero-hash-short">SHA-256 aktif</strong></span>
+              <button type="button" class="text-link" id="hero-quick-upload">Unggah CSV/JSON &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-STEP INTERACTIVE WORKFLOW -->
+      <div class="container section-block">
+        <div class="section-intro">
+          <h2>Alur Kerja Terpadu: Dari Kompleksitas Masalah ke Resolusi Terukur</h2>
+          <p>Klik tiap langkah untuk melompat langsung ke ruang kerja yang dapat Anda uji secara langsung.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card" data-jump="ledger">
+            <span class="step-num mono">01</span>
+            <h3>Pemantauan Live Stock &amp; Supply-Demand</h3>
+            <p>Catat lot gabah/beras, unggah berkas CSV/JSON gudang, pantau ketersediaan dalam dan luar negeri, serta verifikasi checksum integritas SHA-256 secara real-time.</p>
+          </article>
+          <article class="step-card" data-jump="parametric">
+            <span class="step-num mono">02</span>
+            <h3>Simulasi Parametrik &amp; Skala Per Manusia</h3>
+            <p>Uji interaksi Air &times; Pupuk Bilateral &times; Ruang &times; Iklim, beralih antara mode Konvensional, Vertical Intro, dan Portable Switchable yang berpindah lokasi.</p>
+          </article>
+          <article class="step-card" data-jump="bilateral">
+            <span class="step-num mono">03</span>
+            <h3>Intelijen Bilateral Pupuk-Beras &amp; Bisnis</h3>
+            <p>Petakan ketergantungan impor KCl/fosfat bilateral, 5 negara pengimpor beras dunia, penempatan produk pascapanen, dan proyeksi ARR B2B2G (petani gratis).</p>
+          </article>
+          <article class="step-card" data-jump="tutor">
+            <span class="step-num mono">04</span>
+            <h3>Asisten AI Hybrid-RAG &amp; Modul Mikro RMU</h3>
+            <p>Tanyakan 18 regulasi ekspor (SNI, Codex, SFDA, MAQIS, EU MRL, KT-10) dengan gerbang penolakan selektif (&tau; = 0,221) agar pengelola RMU bebas halusinasi hukum.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="container section-block">
+        <div class="section-intro">
+          <h2>Pertanyaan yang Sering Diajukan</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Mengapa surplus beras 2025-2026 tetap rentan terhadap krisis pupuk bilateral dan iklim?</summary>
+            <p>Meski produksi beras mencapai 34,69 juta ton (BPS, 2026) dan kapasitas PT Pupuk Indonesia 14,8 juta ton, bahan baku Kalium (KCl, ~95%) dan Fosfat (~90%) masih bergantung pada jalur impor bilateral. Gangguan pasokan pupuk yang saling mengunci dengan kekeringan El Nino dapat membalik surplus +12,2% menjadi defisit -15,4% jika tanpa efisiensi input, pengurangan susut RMU, dan penyangga modular.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana peran Vertical Farming dan Portable Modular Farming dalam ekosistem beras?</summary>
+            <p>Sawah tetap menjadi tulang punggung karbohidrat nasional. Vertical Farming berfungsi sebagai pengantar (<em>intro</em>) untuk persemaian bibit padi cepat ber-<em>tray</em> dan pangan segar perkotaan (hemat air 90%, hemat ruang 89%; Kaiser et al., 2024), sedangkan unit Portable Farming &amp; Mobile RMU dapat berpindah lokasi pakai (<em>switches place of usage</em>) ke kabupaten defisit atau wilayah pascabencana.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah petani dan RMU kecil dikenakan biaya langganan?</summary>
+            <p>Tidak. Petani dan RMU kecil memperoleh akses 100% gratis melalui skema subsidi silang B2B2G yang dibiayai eksportir/ritel modern, lisensi instansi pangan/CSR, dan verifikasi Paspor QR ritel.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 2: LIVE STOCK & SUPPLY-DEMAND LEDGER (FULL CRUD + UPLOAD + EXPORT)-->
+    <!-- ====================================================================== -->
+    <section id="view-ledger" class="view">
+      <div class="container workspace">
+        <div class="view-head">
+          <div>
+            <h2>Pemantauan Live Stock, Supply-Demand &amp; Ledger Lot Beras</h2>
+            <p>Tambah, sunting, hapus, atau unggah berkas CSV/JSON lot stok domestik, cadangan CBP, pesanan ekspor, dan pasokan pupuk bilateral. Seluruh KPI &amp; checksum SHA-256 langsung tersinkronisasi.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-ledger-add">+ Tambah Lot / Upload CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv">Ekspor CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">Ekspor JSON</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-data">Reset Data Contoh</button>
+          </div>
+        </div>
+
+        <div class="kpi-row-4" id="ledger-kpi-row"></div>
+
+        <div class="card mb-20">
+          <div class="toolbar">
+            <div class="search-box">
+              <input type="text" id="ledger-search" placeholder="Cari ID lot, provinsi, varietas, mitra bilateral..." />
+            </div>
+            <div class="filter-pills" id="ledger-filters">
+              <button type="button" class="pill active" data-cat="all">Semua</button>
+              <button type="button" class="pill" data-cat="Domestik">Stok Domestik</button>
+              <button type="button" class="pill" data-cat="CBP">Cadangan CBP</button>
+              <button type="button" class="pill" data-cat="Ekspor">Ekspor Ceruk</button>
+              <button type="button" class="pill" data-cat="Pupuk Bilateral">Pupuk Bilateral</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Lot &amp; Tanggal</th>
+                  <th>Kategori &amp; Wilayah</th>
+                  <th>Komoditas / Varietas</th>
+                  <th class="num">Volume (Ton)</th>
+                  <th class="num">Mutu (Air / Patah)</th>
+                  <th>Penempatan Lanjutan</th>
+                  <th>Integritas SHA-256</th>
+                  <th class="num">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Distribusi Penempatan Lanjutan Pascaproduk (%)</h3>
+              <span class="mono meta">Further Placement After Product</span>
+            </div>
+            <div id="placement-chart-wrap" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Ketersediaan Stok Dalam Negeri vs Luar Negeri</h3>
+              <span class="mono meta">BPS 2026 &middot; USDA FAS 2025/26</span>
+            </div>
+            <div id="dom-for-chart-wrap" class="chart-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 3: PARAMETRIC INTERTWINING & PER-HUMAN SCALE SIMULATOR            -->
+    <!-- ====================================================================== -->
+    <section id="view-parametric" class="view">
+      <div class="container workspace">
+        <div class="view-head">
+          <div>
+            <h2>Simulator Parametrik Intertwining &amp; Skala Per Manusia</h2>
+            <p>Uji keterkaitan saling mengunci (Air &times; Pupuk Bilateral &times; Ruang &times; Waktu/Iklim), bandingkan mode tanam <em>Vertical</em> &amp; <em>Portable</em> (pindah lokasi), dan konversi ke skala per manusia serta persentase ekosistem.</p>
+          </div>
+          <div class="head-actions" id="scenario-presets">
+            <button type="button" class="btn btn-outline btn-sm" data-sc="BASE_2026">Normal 2026</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sc="SHOCK_FERT">Krisis Pupuk -35%</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sc="SHOCK_COMPOUND">Majemuk (Curse)</button>
+            <button type="button" class="btn btn-primary btn-sm" data-sc="PANDU_RESOLVE">Resolusi PANDU-PADI</button>
+          </div>
+        </div>
+
+        <div class="two-col mb-20">
+          <!-- LEFT: CONTROLS -->
+          <div class="card">
+            <div class="card-head">
+              <h3>1. Parameter Saling Mengunci (Intertwining)</h3>
+              <span class="mono meta" id="intertwine-badge">Faktor = 0,927</span>
+            </div>
+
+            <div class="slider-group">
+              <label><span>Ketersediaan Air &amp; Irigasi (Water)</span><strong class="mono" id="val-water">91%</strong></label>
+              <input type="range" id="in-water" min="55" max="115" step="1" value="91" />
+            </div>
+            <div class="slider-group">
+              <label><span>Pasokan Pupuk Bilateral KCl/Fosfat/NPK (Fertilizer)</span><strong class="mono" id="val-fert">88%</strong></label>
+              <input type="range" id="in-fert" min="50" max="115" step="1" value="88" />
+            </div>
+            <div class="slider-group">
+              <label><span>Efektivitas Ruang &amp; Lahan Tanam (Space)</span><strong class="mono" id="val-space">106%</strong></label>
+              <input type="range" id="in-space" min="75" max="125" step="1" value="106" />
+            </div>
+            <div class="slider-group">
+              <label><span>Stabilitas Musim &amp; Iklim (Time / Climate)</span><strong class="mono" id="val-time">90%</strong></label>
+              <input type="range" id="in-time" min="60" max="110" step="1" value="90" />
+            </div>
+            <div class="slider-group">
+              <label><span>Pemulihan Susut Pascapanen RMU (%)</span><strong class="mono" id="val-ph">+7,5%</strong></label>
+              <input type="range" id="in-ph" min="0" max="12" step="0.5" value="7.5" />
+            </div>
+
+            <hr class="divider" />
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="sel-farm-mode">Mode Tanam &amp; Resolusi Ruang</label>
+                <select id="sel-farm-mode">
+                  <option value="conv">Sawah Konvensional (Baseline)</option>
+                  <option value="vert">Vertical Farming (Intro / Bibit &amp; Urban)</option>
+                  <option value="port" selected>Portable Modular (Switches Place of Usage)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sel-switch-region">Lokasi Penempatan Unit Portable</label>
+                <select id="sel-switch-region">
+                  <option value="NTT (Defisit Kering)">NTT (Zona Kering &amp; Defisit)</option>
+                  <option value="Papua Tengah (Akses 3T)">Papua Tengah (Wilayah 3T)</option>
+                  <option value="Kalimantan Utara (Perbatasan)">Kalimantan Utara (Perbatasan)</option>
+                  <option value="Maluku (Kepulauan)">Maluku (Logistik Kepulauan)</option>
+                  <option value="NTB (Pascabencana / El Nino)">NTB (Mitigasi El Nino)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <label for="sel-human-scale">Generate Skala Per Manusia (Per-Human Parametric Scale)</label>
+              <select id="sel-human-scale">
+                <option value="1">1 Jiwa (Individu)</option>
+                <option value="1000">1.000 Jiwa (Skala Desa)</option>
+                <option value="100000">100.000 Jiwa (Skala Kecamatan)</option>
+                <option value="1000000" selected>1.000.000 Jiwa (Skala Kota / Kabupaten)</option>
+                <option value="280000000">280.000.000 Jiwa (Skala Nasional RI)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE RESULTS & PERCENTAGE STATS -->
+          <div class="card">
+            <div class="card-head">
+              <h3>2. Output Simulasi, Skala Per Manusia &amp; Dampak Ekosistem</h3>
+              <span class="status-pill ok" id="sim-status-pill">SURPLUS AMAN</span>
+            </div>
+
+            <div class="kpi-row-2 mb-16">
+              <div class="stat-box">
+                <span>Produksi Efektif &amp; Neraca Nasional</span>
+                <strong class="mono" id="out-prod-bal">35,42 jt t (+14,6%)</strong>
+                <small id="out-per-cap">126,5 kg/jiwa/thn &middot; Stok 106 hari</small>
+              </div>
+              <div class="stat-box">
+                <span>Kebutuhan &amp; Penghematan pada Skala Terpilih</span>
+                <strong class="mono" id="out-human-rice">110.400 ton/thn</strong>
+                <small id="out-human-detail">Hemat air &amp; pupuk terhitung otomatis</small>
+              </div>
+            </div>
+
+            <div class="pct-bars" id="ecosystem-bars"></div>
+
+            <div class="flywheel-box mt-16">
+              <div class="flywheel-head">
+                <strong>Roda Dampak, Upah Struktural &amp; Maintenance Flywheel</strong>
+                <span class="mono" id="out-switch-tag">Lokasi Aktif: NTT</span>
+              </div>
+              <div class="flywheel-grid">
+                <div><span>Upah Struktural Operator</span><strong class="mono" id="out-wage-idr">Rp2.891.250/bln (+28,5%)</strong></div>
+                <div><span>Dana Perawatan (Flywheel)</span><strong class="mono">12,0% surplus klaster</strong></div>
+                <div><span>Efisiensi Air Mode Aktif</span><strong class="mono" id="out-mode-water">-62,0% liter/kg</strong></div>
+                <div><span>Efisiensi Ruang Mode Aktif</span><strong class="mono" id="out-mode-space">-70,0% m&sup2;/jiwa</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Perbandingan 4 Skenario Neraca Pangan (%)</h3>
+              <span class="mono meta">Simulasi Python Intertwining</span>
+            </div>
+            <div id="scenario-svg-wrap" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Uji Sensitivitas 3 Skema Bobot IKKP (Ambang &ge; 80)</h3>
+              <span class="mono meta">Stabilitas Peringkat 100%</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Skenario</th>
+                    <th class="num">Skema A (Rancangan)</th>
+                    <th class="num">Skema B (Merata)</th>
+                    <th class="num">Skema C (Ekstrem)</th>
+                    <th>Status &ge; 80</th>
+                  </tr>
+                </thead>
+                <tbody id="ikkp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 4: BILATERAL FOOD-FERTILIZER & B2B2G BUSINESS                     -->
+    <!-- ====================================================================== -->
+    <section id="view-bilateral" class="view">
+      <div class="container workspace">
+        <div class="view-head">
+          <div>
+            <h2>Hubungan Bilateral Pupuk-Beras, Ekspor-Impor &amp; Model Bisnis B2B2G</h2>
+            <p>Memetakan kerentanan impor bahan baku pupuk bilateral (KCl &amp; Fosfat), 5 negara tujuan ekspor beras ceruk, konsentrasi 6 lumbung padi BPS (&chi;&sup2; = 58,14), dan kelayakan ekonomi pilot 10 RMU.</p>
+          </div>
+        </div>
+
+        <div class="two-col mb-20">
+          <div class="card">
+            <div class="card-head">
+              <h3>Ketergantungan Impor Pupuk Bilateral Indonesia</h3>
+              <span class="mono meta">PT Pupuk Indonesia 14,8 jt t/thn</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Unsur / Jenis Pupuk</th>
+                    <th class="num">Porsi Impor</th>
+                    <th>Negara Mitra Bilateral</th>
+                    <th>Risiko</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Kalium (KCl / Potash)</strong></td><td class="num mono">95,0%</td><td>Kanada, Belarus, Rusia, Laos</td><td><span class="status-pill warn">Tinggi</span></td></tr>
+                  <tr><td><strong>Fosfat (Rock Phosphate)</strong></td><td class="num mono">90,0%</td><td>Maroko, Yordania, Mesir, Australia</td><td><span class="status-pill warn">Sedang-Tinggi</span></td></tr>
+                  <tr><td><strong>Komponen NPK Majemuk</strong></td><td class="num mono">38,0%</td><td>Tiongkok, Rusia, Malaysia</td><td><span class="status-pill mid">Sedang</span></td></tr>
+                  <tr><td><strong>Urea (Nitrogen)</strong></td><td class="num mono">5,0%</td><td>Mandiri Gas Domestik RI</td><td><span class="status-pill ok">Rendah</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Konsentrasi 6 Lumbung Padi Utama (BPS, 2026)</h3>
+              <span class="mono meta">&chi;&sup2; = 58,14 &middot; p &lt; 0,0001 &middot; Gini 0,555</span>
+            </div>
+            <div id="bps-pareto-svg" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Radar Pasar Ekspor Beras Global (FOB 2025-2026)</h3>
+              <span class="mono meta">USDA FAS &amp; FAO FARPI 112,3</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Negara Tujuan</th>
+                    <th>Pemasok &amp; FOB</th>
+                    <th>Strategi Indonesia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Arab Saudi</strong> (1,45 jt t)</td><td>India ($780-1.150/t)</td><td>Premium Pulen &amp; Haji (2.280 t realisasi 2026)</td></tr>
+                  <tr><td><strong>Malaysia</strong> (1,05 jt t)</td><td>Vietnam ($420-460/t)</td><td>Premium &amp; Aromatik lintas batas (1.000 t 2026)</td></tr>
+                  <tr><td><strong>Uni Eropa</strong> (2,40 jt t)</td><td>Kamboja/India ($850-1.450/t)</td><td>Organik &amp; Indikasi Geografis (MRL &le;0,01 mg/kg)</td></tr>
+                  <tr><td><strong>Filipina &amp; Tiongkok</strong></td><td>Vietnam/India ($350-430/t)</td><td>Hindari curah murah; fokus spesialti bersertifikat</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Proyeksi Bisnis B2B2G &amp; BEP (Petani/RMU 100% Gratis)</h3>
+              <span class="mono meta">BEP Op. 2,06 Klien B2B &middot; Pilot BCR 1,58</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tahap</th>
+                    <th class="num">ARR Platform</th>
+                    <th class="num">OPEX</th>
+                    <th class="num">Margin</th>
+                    <th class="num">Nilai Klaster RMU</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Thn 1 (10 RMU, 6 B2B)</td><td class="num mono">Rp376 jt</td><td class="num mono">Rp74 jt</td><td class="num mono">80,3%</td><td class="num mono">Rp5,0 M</td></tr>
+                  <tr><td>Thn 2 (40 RMU, 18 B2B)</td><td class="num mono">Rp1,10 M</td><td class="num mono">Rp260 jt</td><td class="num mono">76,3%</td><td class="num mono">Rp20,0 M</td></tr>
+                  <tr class="row-highlight"><td><strong>Thn 3 (100 RMU, 40 B2B)</strong></td><td class="num mono"><strong>Rp2,34 M</strong></td><td class="num mono"><strong>Rp640 jt</strong></td><td class="num mono"><strong>72,6%</strong></td><td class="num mono"><strong>Rp50,0 M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="footnote">Manfaat Rp5,0-50,0 M/thn merupakan estimasi manfaat gabungan klaster 10-100 RMU (terpisah dari ARR lembaga pengelola). BEP Operasional Tahunan (di luar CAPEX Rp72 jt) tercapai pada 2,06 klien B2B.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 5: HYBRID-RAG REGULATION TUTOR & RMU DIAGNOSTIC                   -->
+    <!-- ====================================================================== -->
+    <section id="view-tutor" class="view">
+      <div class="container workspace">
+        <div class="view-head">
+          <div>
+            <h2>Tutor AI Hybrid-RAG (18 Regulasi Beras) &amp; Diagnostik Kompetensi RMU</h2>
+            <p>Mesin pencari BM25 + TF-IDF + <em>Reciprocal Rank Fusion</em> dengan Gerbang Penolakan Selektif (&tau; = 0,221; McNemar p = 0,00195) agar pengelola RMU belajar regulasi ekspor tanpa risiko halusinasi AI.</p>
+          </div>
+        </div>
+
+        <div class="two-col mb-20">
+          <div class="card">
+            <div class="card-head">
+              <h3>Kueri Regulasi Mutu &amp; Ekspor Beras</h3>
+              <span class="mono meta">18 Klausul Terindeks</span>
+            </div>
+            <textarea id="rag-input" rows="3" placeholder="Tulis pertanyaan seputar SNI 6128:2020, SFDA Arab Saudi, EU MRL, GKG 14%, atau KT-10 Barantin..."></textarea>
+            <div class="btn-row mt-12">
+              <button type="button" id="btn-rag-run" class="btn btn-primary btn-sm">Cari &amp; Verifikasi Klausul</button>
+              <button type="button" id="btn-rag-clear" class="btn btn-ghost btn-sm">Bersihkan</button>
+            </div>
+            <div class="preset-list mt-16">
+              <button type="button" class="preset-chip" data-q="Syarat apa saja dari SFDA Arab Saudi untuk ekspor beras premium kebutuhan jemaah haji?">SFDA Arab Saudi (2.280 ton)</button>
+              <button type="button" class="preset-chip" data-q="Berapa batas residu pestisida MRL tricyclazole yang ditetapkan Uni Eropa pada Regulasi 396/2005?">Batas MRL Tricyclazole UE</button>
+              <button type="button" class="preset-chip" data-q="Berapa suhu pengeringan ideal box dryer agar gabah turun ke GKG 14 persen tanpa retak?">SOP Pengeringan GKG 14%</button>
+              <button type="button" class="preset-chip warn" data-q="Bagaimana resep memasak nasi goreng kampung pedas untuk jualan kaki lima?">Uji Luar Cakupan (Harus Abstain)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Hasil Penambatan Pasal &amp; Evidence Meter</h3>
+              <span class="mono meta" id="rag-lat-meta">Siap</span>
+            </div>
+            <div id="rag-result-box"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Asesmen Cepat 6 Dimensi Kompetensi RMU (Modul Mikro 5 Menit)</h3>
+            <span class="mono meta" id="rmu-score-badge">Skor Kesiapan: 67%</span>
+          </div>
+          <div class="rmu-grid" id="rmu-checklist"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PANDU-PADI</strong> &middot; Tim Betelguese, President University (IT &amp; IRE) &middot; IYIEC 2027 (Subtema 07: Ketahanan Pangan dan Agrikultur)
+        <p class="footer-note">
+          Catatan Metodologi: Aplikasi ini merupakan purwarupa fungsional awal (<em>working prototype</em>) yang mengintegrasikan data sekunder BPS (2026), FAO (2026), USDA FAS (2025/26), dan hasil simulasi komputasi Python tim. Checksum SHA-256 berfungsi sebagai verifikasi integritas berkas lokal (bukan tanda tangan digital asimetris tersertifikasi).
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/prince-salman/pandu-padi-iyiec-2027" target="_blank" rel="noopener noreferrer">Repositori GitHub</a>
+        <a href="#beranda" data-view-link="landing">Kembali ke Atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: ADD / EDIT LOT + REAL CSV/JSON FILE UPLOAD -->
+  <div id="modal-entry" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-entry-title">
+      <div class="modal-head">
+        <h3 id="modal-entry-title">Catat Lot Stok / Unggah Berkas CSV-JSON</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-entry" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="m-tab active" data-mtab="form">Formulir Transaksi</button>
+        <button type="button" class="m-tab" data-mtab="upload">Unggah CSV / JSON</button>
+      </div>
+
+      <form id="lot-form" class="modal-body m-pane active" data-mpane="form">
+        <input type="hidden" id="f-id" />
+        <div class="form-row-2">
+          <div class="field"><label>Kategori</label>
+            <select id="f-cat" required>
+              <option value="Domestik">Stok Domestik</option>
+              <option value="CBP">Cadangan CBP</option>
+              <option value="Ekspor">Ekspor Ceruk</option>
+              <option value="Pupuk Bilateral">Pupuk Bilateral</option>
+            </select>
+          </div>
+          <div class="field"><label>Provinsi / Negara Mitra</label><input id="f-region" required placeholder="Contoh: Jawa Timur / Arab Saudi" /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>Komoditas / Varietas</label><input id="f-item" required placeholder="Contoh: Beras Premium Pandan Wangi" /></div>
+          <div class="field"><label>Volume (Ton)</label><input id="f-tons" type="number" step="0.1" min="0.1" required value="120" /></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>Kadar Air (%)</label><input id="f-moist" type="number" step="0.1" min="8" max="25" required value="13.6" /></div>
+          <div class="field"><label>Butir Patah / Broken (%)</label><input id="f-broken" type="number" step="0.1" min="0" max="35" required value="4.5" /></div>
+        </div>
+        <div class="field"><label>Penempatan Lanjutan (Further Placement)</label>
+          <select id="f-place">
+            <option value="Ritel Sehat QR (Domestik)">Ritel Sehat QR (Domestik)</option>
+            <option value="Cadangan CBP / Portable Switch">Cadangan CBP / Portable Switch</option>
+            <option value="Hilirisasi Olahan / Bekatul">Hilirisasi Olahan / Bekatul</option>
+            <option value="Ekspor Ceruk Premium / Organik">Ekspor Ceruk Premium / Organik</option>
+            <option value="Pasokan Pabrik NPK Nasional">Pasokan Pabrik NPK Nasional</option>
+          </select>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-entry">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan &amp; Hitung SHA-256</button>
+        </div>
+      </form>
+
+      <div class="modal-body m-pane" data-mpane="upload">
+        <div class="upload-zone" id="upload-zone">
+          <p><strong>Pilih atau jatuhkan berkas <code>.csv</code> / <code>.json</code> nyata</strong></p>
+          <p class="small">Kolom CSV: <code>category,region,item,tons,moisture,broken,placement</code></p>
+          <input type="file" id="file-upload-input" accept=".csv,.json" />
+          <div class="btn-row mt-12" style="justify-content:center">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-download-tpl">Unduh Contoh CSV</button>
+          </div>
+        </div>
+        <div id="upload-preview" class="small mt-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANIFEST DETAIL -->
+  <div id="modal-detail" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Manifes Verifikasi Lot &amp; Checksum Integritas</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-detail" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DEMO PERSONA SWITCHER -->
+  <div id="modal-persona" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Pilih Peran Demo (Tanpa Login)</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-persona" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body persona-list">
+        <button type="button" class="persona-opt" data-persona="RMU"><strong>Pengelola RMU / Koperasi Tani</strong><span>Akses gratis penuh untuk pencatatan lot, modul mikro, &amp; tutor regulasi.</span></button>
+        <button type="button" class="persona-opt" data-persona="Bapanas"><strong>Analis Stok Bapanas / Bulog</strong><span>Pemantauan stok domestik vs luar negeri, krisis pupuk, &amp; relokasi unit portable.</span></button>
+        <button type="button" class="persona-opt" data-persona="Eksportir"><strong>Eksportir &amp; Ritel B2B</strong><span>Verifikasi mutu &le;5% broken, Paspor QR ritel, dan penelusuran lot SHA-256.</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
