@@ -1,6 +1,6 @@
 # PANDU-PADI: Platform Pemantauan Stok, Simulasi Parametrik & Kompetensi Mutu Beras
 
-Aplikasi web fungsional (*working prototype*) pendukung naskah esai **Tim Betelguese (President University, IT & IRE)** pada **Indonesia Youth Innovation Essay Competition (IYIEC) 2027** (Subtema 07: Ketahanan Pangan dan Agrikultur).
+Aplikasi web fungsional (*working prototype*) pendukung naskah esai **Tim Betelguese (President University, IT & IRE)** pada **Indonesia Youth Innovation Essay Competition (IYIEC) 2027** (Subtema 01: Teknologi, Digitalisasi, dan Kecerdasan Buatan).
 
 - **Live Demo (Netlify):** https://pandu-padi-iyiec-2027.netlify.app
 - **Repositori (GitHub):** https://github.com/prince-salman/pandu-padi-iyiec-2027
